@@ -509,7 +509,7 @@ const extractTextFromFile = async (fileData: string): Promise<string> => {
 const transcribeAudio = async (audioData: string): Promise<string> => {
   try {
     processingStatus.value = 'Transcribing audio with Azure Whisper...'
-    
+
     // Convert base64 to blob
     const base64Content = audioData.split(',')[1]
     if (!base64Content) return "Unable to process audio file - invalid format."
@@ -519,10 +519,10 @@ const transcribeAudio = async (audioData: string): Promise<string> => {
     for (let i = 0; i < binaryString.length; i++) {
       bytes[i] = binaryString.charCodeAt(i)
     }
-    
+
     const audioBlob = new Blob([bytes], { type: 'audio/wav' })
     const audioSizeKB = Math.round(audioBlob.size / 1024)
-    
+
     console.log('Audio file size:', audioSizeKB, 'KB')
 
     // Create form data for API
@@ -536,12 +536,12 @@ const transcribeAudio = async (audioData: string): Promise<string> => {
     })
 
     const transcriptionText = response?.text || 'No transcription available'
-    
+
     let result = `Audio Transcription:\n- Size: ${audioSizeKB} KB\n- Format: WAV\n\n`
     result += `Transcribed Text:\n${transcriptionText}`
 
     console.log('Transcription completed, length:', transcriptionText.length)
-    
+
     return result
 
   } catch (error) {

@@ -12,21 +12,25 @@ A professional, production-ready multi-modal chat application built with **Nuxt 
 ### Core Functionality
 
 - **💬 Intelligent Chat Interface**
+
   - Real-time conversation with Azure OpenAI GPT models
   - Modern, responsive UI inspired by ChatGPT/Claude
   - Beautiful animations and transitions
 
 - **📄 Document Processing**
+
   - PDF text extraction (native + OCR for scanned documents)
   - Text file reading and analysis
   - Multi-page support with intelligent fallbacks
 
 - **🖼️ Image Analysis**
+
   - OCR text extraction from images
   - Support for multiple image formats
   - Confidence scoring for extracted text
 
 - **🎙️ Audio Recording & Transcription**
+
   - Real-time audio recording via microphone
   - Azure Whisper API integration for transcription
   - Support for WAV format
@@ -39,21 +43,25 @@ A professional, production-ready multi-modal chat application built with **Nuxt 
 ## 🛠️ Technology Stack
 
 ### Core Framework
+
 - **Nuxt 4** - Modern Vue 3 meta-framework
 - **Vue 3** - Reactive UI framework
 - **TypeScript** - Full type safety
 
 ### UI & Styling
+
 - **Nuxt UI** - Professional component library
 - **Tailwind CSS** - Utility-first CSS framework
 - **Heroicons** - Beautiful SVG icons
 
 ### File Processing
+
 - **PDF.js** - PDF text extraction
 - **Tesseract.js** - OCR capabilities
 - **Web Audio API** - Audio recording
 
 ### Backend Integration
+
 - **Azure OpenAI API** - Chat completions
 - **Azure Whisper API** - Audio transcription
 - **Nitro** - Nuxt server engine
@@ -149,22 +157,26 @@ npm run preview
 The application uses Nuxt composables to separate concerns:
 
 **useChat.ts**
+
 - Manages chat state (input, response, loading)
 - Handles Azure OpenAI API communication
 - Type-safe message handling
 
 **useFileUpload.ts**
+
 - Manages file upload state
 - Validates file size and type
 - Handles file removal and clearing
 
 **useFileProcessing.ts**
+
 - Extracts text from PDFs (native + OCR)
 - Performs image analysis and OCR
 - Transcribes audio via Azure Whisper
 - Routes files to appropriate processors
 
 **useAudioRecording.ts**
+
 - Manages audio recording state
 - Handles microphone access
 - Creates audio blobs
@@ -185,12 +197,24 @@ Small, focused components with single responsibility:
 Centralized TypeScript interfaces (`types/index.ts`):
 
 ```typescript
-interface ChatMessage { /* ... */ }
-interface ChatCompletionResponse { /* ... */ }
-interface UploadedFile { /* ... */ }
-interface ChatState { /* ... */ }
-interface FileProcessingState { /* ... */ }
-interface AudioRecordingState { /* ... */ }
+interface ChatMessage {
+  /* ... */
+}
+interface ChatCompletionResponse {
+  /* ... */
+}
+interface UploadedFile {
+  /* ... */
+}
+interface ChatState {
+  /* ... */
+}
+interface FileProcessingState {
+  /* ... */
+}
+interface AudioRecordingState {
+  /* ... */
+}
 ```
 
 ## 🔧 API Integration
@@ -201,21 +225,21 @@ interface AudioRecordingState { /* ... */ }
 
 ```typescript
 // Request
-POST /api/chat
+POST / api / chat;
 {
-  messages: [
-    { role: "user", content: "Your message" }
-  ]
+  messages: [{ role: "user", content: "Your message" }];
 }
 
 // Response
 {
-  choices: [{
-    message: {
-      role: "assistant",
-      content: "AI response"
-    }
-  }]
+  choices: [
+    {
+      message: {
+        role: "assistant",
+        content: "AI response",
+      },
+    },
+  ];
 }
 ```
 
@@ -256,6 +280,7 @@ file: <audio_file>
 ```
 
 **Props:**
+
 - `modelValue` - Current input text (v-model)
 - `uploadedFiles` - Array of uploaded files
 - `isLoading` - API loading state
@@ -264,6 +289,7 @@ file: <audio_file>
 - `hasFiles` - Whether files are uploaded
 
 **Events:**
+
 - `update:modelValue` - Input text change
 - `submit` - Form submission
 - `removeFile` - File removal
@@ -326,14 +352,17 @@ npm run test:coverage
 ## 🐛 Troubleshooting
 
 ### PDF Worker Issues
+
 - Ensure `/public/js/pdf.worker.min.mjs` exists
 - Check CORS configuration for development
 
 ### Audio Recording Failed
+
 - Check browser permissions for microphone
 - Ensure HTTPS in production (required for Web Audio API)
 
 ### API Errors
+
 - Verify Azure credentials in `.env`
 - Check API quotas and rate limits
 - Review Azure portal for service status
@@ -360,6 +389,7 @@ MIT License - See LICENSE file for details
 ## 📞 Support
 
 For issues or questions:
+
 - Check documentation
 - Review code comments
 - Check GitHub issues

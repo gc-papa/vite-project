@@ -9,7 +9,8 @@
     <!-- User Message -->
     <div class="flex justify-end">
       <div class="max-w-3xl w-full">
-        <UCard class="bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg hover:shadow-xl transition-shadow">
+        <UCard
+          class="bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg hover:shadow-xl transition-shadow">
           <p class="whitespace-pre-wrap text-sm leading-relaxed">{{ userMessage }}</p>
         </UCard>
       </div>
@@ -20,12 +21,8 @@
       <div class="max-w-3xl w-full">
         <div class="flex items-start space-x-3">
           <!-- AI Avatar -->
-          <UAvatar
-            src="https://avatars.githubusercontent.com/u/139895814?s=200&v=4"
-            alt="AI Assistant"
-            size="sm"
-            class="mt-1 ring-2 ring-blue-400 ring-offset-2 ring-offset-slate-900"
-          />
+          <UAvatar src="https://avatars.githubusercontent.com/u/139895814?s=200&v=4" alt="AI Assistant" size="sm"
+            class="mt-1 ring-2 ring-blue-400 ring-offset-2 ring-offset-slate-900" />
 
           <!-- Response Card -->
           <div class="flex-1">
@@ -54,7 +51,7 @@
 /**
  * ChatMessages Component
  * Displays user messages and AI responses in a conversation format
- * 
+ *
  * @prop {string} userMessage - User message text
  * @prop {string} answer - AI response text
  * @prop {boolean} isLoading - Loading state indicator

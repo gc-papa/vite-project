@@ -15,80 +15,38 @@
         <div class="flex space-x-2 items-end gap-2">
           <!-- File Upload Button -->
           <div class="pb-1">
-            <input
-              ref="fileInputRef"
-              type="file"
-              multiple
-              class="hidden"
-              accept="image/*,application/pdf,text/*,.doc,.docx"
-              @change="handleFileUpload"
-            />
-            <UButton
-              @click="fileInputRef?.click()"
-              icon="i-heroicons-paper-clip"
-              variant="outline"
-              size="lg"
-              :disabled="isLoading"
-              :ui="{ rounded: 'rounded-lg' }"
-              class="hover:bg-gray-700 transition-colors"
-              title="Attach files (PDF, Images, Documents)"
-            />
+            <input ref="fileInputRef" type="file" multiple class="hidden"
+              accept="image/*,application/pdf,text/*,.doc,.docx" @change="handleFileUpload" />
+            <UButton @click="fileInputRef?.click()" icon="i-heroicons-paper-clip" variant="outline" size="lg"
+              :disabled="isLoading" :ui="{ rounded: 'rounded-lg' }" class="hover:bg-gray-700 transition-colors"
+              title="Attach files (PDF, Images, Documents)" />
           </div>
 
           <!-- Text Input Area -->
           <div class="flex-1 relative group">
-            <UTextarea
-              v-model="input"
-              :disabled="isLoading || isRecording"
-              :placeholder="isRecording ? 'Recording audio...' : 'Type your message here...'"
-              :rows="1"
-              autoresize
-              :maxrows="8"
-              class="w-full text-base pr-12"
-              size="lg"
-              @keydown.enter.exact.prevent="handleSubmit"
-              @keydown.enter.shift.exact="() => {}"
-            />
+            <UTextarea v-model="input" :disabled="isLoading || isRecording"
+              :placeholder="isRecording ? 'Recording audio...' : 'Type your message here...'" :rows="1" autoresize
+              :maxrows="8" class="w-full text-base pr-12" size="lg" @keydown.enter.exact.prevent="handleSubmit"
+              @keydown.enter.shift.exact="() => { }" />
 
             <!-- Audio Recording Button -->
             <div class="absolute right-3 bottom-3 flex items-center space-x-1">
               <!-- Microphone Icon (shows when no text) -->
-              <UButton
-                v-if="!input.trim() && !isRecording"
-                @click="handleStartRecording"
-                icon="i-heroicons-microphone"
-                variant="ghost"
-                size="sm"
-                :disabled="isLoading"
-                class="text-gray-400 hover:text-blue-400 transition-colors"
-                title="Click to start recording"
-              />
+              <UButton v-if="!input.trim() && !isRecording" @click="handleStartRecording" icon="i-heroicons-microphone"
+                variant="ghost" size="sm" :disabled="isLoading"
+                class="text-gray-400 hover:text-blue-400 transition-colors" title="Click to start recording" />
 
               <!-- Stop Recording Button (shows during recording) -->
-              <UButton
-                v-else-if="isRecording"
-                @click="handleStopRecording"
-                icon="i-heroicons-stop"
-                variant="ghost"
-                size="sm"
-                class="text-red-400 hover:text-red-500 animate-pulse"
-                title="Click to stop recording"
-              />
+              <UButton v-else-if="isRecording" @click="handleStopRecording" icon="i-heroicons-stop" variant="ghost"
+                size="sm" class="text-red-400 hover:text-red-500 animate-pulse" title="Click to stop recording" />
             </div>
           </div>
 
           <!-- Send Button -->
           <div class="pb-1">
-            <UButton
-              type="submit"
-              :disabled="isLoading || (!canSubmit && !hasFiles)"
-              :loading="isLoading"
-              icon="i-heroicons-paper-airplane"
-              size="lg"
-              :ui="{ rounded: 'rounded-lg' }"
-              class="hover:bg-blue-600 transition-colors"
-              title="Send message (Enter)"
-            />
+            <UButton type="submit" :disabled="isLoading || (!canSubmit && !hasFiles)" :loading="isLoading"
+              icon="i-heroicons-paper-airplane" size="lg" :ui="{ rounded: 'rounded-lg' }"
+              class="hover:bg-blue-600 transition-colors" title="Send message (Enter)" />
           </div>
         </div>
       </form>
@@ -106,7 +64,7 @@
 /**
  * ChatInput Component
  * Handles user input, file uploads, and audio recording
- * 
+ *
  * Emits:
  * - submit: When user submits a message
  * - removeFile: When user removes an uploaded file

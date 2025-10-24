@@ -10,6 +10,7 @@ This guide explains how to migrate from the original `index.vue` to the refactor
 ## 🎯 What's New
 
 ### Before (Monolithic)
+
 ```
 index.vue (611 lines)
 ├── All logic in one file
@@ -18,6 +19,7 @@ index.vue (611 lines)
 ```
 
 ### After (Refactored)
+
 ```
 Composables (Reusable Logic)
 ├── useChat.ts           (Chat state & API)
@@ -48,11 +50,11 @@ Replace monolithic imports with composable imports:
 // (All logic was inline in index.vue)
 
 // After
-import { useChat } from '~/composables/useChat'
-import { useFileUpload } from '~/composables/useFileUpload'
-import { useFileProcessing } from '~/composables/useFileProcessing'
-import { useAudioRecording } from '~/composables/useAudioRecording'
-import type { UploadedFile } from '~/types'
+import { useChat } from "~/composables/useChat";
+import { useFileUpload } from "~/composables/useFileUpload";
+import { useFileProcessing } from "~/composables/useFileProcessing";
+import { useAudioRecording } from "~/composables/useAudioRecording";
+import type { UploadedFile } from "~/types";
 ```
 
 ### Step 2: Update page routing
@@ -63,11 +65,12 @@ The new component is available at the same route:
 # Old structure
 /pages/index.vue → http://localhost:3000/
 
-# New structure  
+# New structure
 /pages/index-refactored.vue → Rename to /pages/index.vue
 ```
 
 To migrate, rename the file:
+
 ```bash
 mv app/pages/index.vue app/pages/index-legacy.vue
 mv app/pages/index-refactored.vue app/pages/index.vue
@@ -92,15 +95,12 @@ Replace inline template logic with component composition:
   <div class="min-h-screen...">
     <ChatHeader />
     <ChatWelcome :has-message="!!answer" />
-    <ChatMessages 
+    <ChatMessages
       :user-message="submittedInput"
       :answer="answer"
       :is-loading="loading"
     />
-    <ChatInput 
-      v-model="userInput"
-      @submit="handleSubmit"
-    />
+    <ChatInput v-model="userInput" @submit="handleSubmit" />
     <ChatAlert :message="errorMessage" />
   </div>
 </template>
@@ -112,20 +112,24 @@ Move logic from script setup to composables:
 
 ```typescript
 // Before: Inline in index.vue
-const userInput = ref('')
-const answer = ref('')
-const submit = async () => { /* ... */ }
+const userInput = ref("");
+const answer = ref("");
+const submit = async () => {
+  /* ... */
+};
 
 // After: In useChat.ts
 export const useChat = () => {
-  const userInput = ref('')
-  const answer = ref('')
-  const sendMessage = async () => { /* ... */ }
-  return { userInput, answer, sendMessage }
-}
+  const userInput = ref("");
+  const answer = ref("");
+  const sendMessage = async () => {
+    /* ... */
+  };
+  return { userInput, answer, sendMessage };
+};
 
 // Usage in page:
-const { userInput, answer, sendMessage } = useChat()
+const { userInput, answer, sendMessage } = useChat();
 ```
 
 ## 🔄 API Changes
@@ -134,13 +138,13 @@ const { userInput, answer, sendMessage } = useChat()
 
 ```typescript
 // Old
-const submit = async () => { }
+const submit = async () => {};
 
 // New
-const { sendMessage, canSubmit } = useChat()
+const { sendMessage, canSubmit } = useChat();
 
 // Call it with:
-await sendMessage(inputText, fileContent)
+await sendMessage(inputText, fileContent);
 ```
 
 ### File Upload Composable
@@ -162,30 +166,31 @@ const { handleFileUpload, removeFile, uploadedFiles } = useFileUpload()
 
 ```typescript
 // Old
-const extractTextFromPDF = async (data) => { }
-const analyzeImage = async (data) => { }
+const extractTextFromPDF = async (data) => {};
+const analyzeImage = async (data) => {};
 
 // New
-const { processFiles, processingStatus } = useFileProcessing()
+const { processFiles, processingStatus } = useFileProcessing();
 
 // Use like:
-const content = await processFiles(uploadedFiles.value)
+const content = await processFiles(uploadedFiles.value);
 ```
 
 ### Audio Recording Composable
 
 ```typescript
 // Old
-const startRecording = async () => { }
-const stopRecording = () => { }
+const startRecording = async () => {};
+const stopRecording = () => {};
 
 // New
-const { startRecording, stopRecording, isRecording } = useAudioRecording(callback)
+const { startRecording, stopRecording, isRecording } =
+  useAudioRecording(callback);
 
 // Setup:
 const { startRecording, stopRecording } = useAudioRecording((audioFile) => {
-  uploadedFiles.value.push(audioFile)
-})
+  uploadedFiles.value.push(audioFile);
+});
 ```
 
 ## 🎨 Component Props & Events
@@ -286,15 +291,19 @@ npm run dev
 ## 🆘 Troubleshooting Migration
 
 ### Issue: "composable not found"
+
 **Solution**: Ensure composables are in `~/composables/` directory
 
 ### Issue: "Component not registered"
+
 **Solution**: Components in `~/components/` are auto-registered in Nuxt 4
 
 ### Issue: "Type errors after migration"
+
 **Solution**: Import types from `~/types/index.ts`
 
 ### Issue: "Props not working"
+
 **Solution**: Check prop names match exactly (TypeScript strict mode)
 
 ## 🚀 Post-Migration Improvements
@@ -319,6 +328,7 @@ npm run dev
 You've successfully migrated to a modern, maintainable, Nuxt 4-ready architecture!
 
 ### Next Steps:
+
 1. Use composables as a framework for other applications
 2. Add more features using the component pattern
 3. Extend composables for specific use cases

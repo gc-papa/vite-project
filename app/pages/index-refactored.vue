@@ -3,7 +3,7 @@
   @description Main page component for the Azure OpenAI Chat application
   @version 2.0.0
   @description Refactored for Nuxt 4 with component architecture
-  
+
   Architecture:
   - Separates concerns into logical composables
   - Uses component-based UI structure
@@ -23,12 +23,8 @@
         <ChatWelcome :has-message="!!answer || !!errorMessage" />
 
         <!-- Conversation Messages -->
-        <ChatMessages
-          :user-message="submittedInput"
-          :answer="answer"
-          :is-loading="loading"
-          :processing-status="processingStatus"
-        />
+        <ChatMessages :user-message="submittedInput" :answer="answer" :is-loading="loading"
+          :processing-status="processingStatus" />
       </div>
     </div>
 
@@ -38,32 +34,22 @@
     </div>
 
     <!-- Input Area -->
-    <ChatInput
-      v-model="userInput"
-      :uploaded-files="uploadedFiles"
-      :is-loading="loading"
-      :is-recording="isRecording"
-      :can-submit="canSubmit"
-      :has-files="hasFiles"
-      @submit="handleSubmit"
-      @remove-file="removeFile"
-      @file-upload="handleFileUpload"
-      @start-recording="handleStartRecording"
-      @stop-recording="handleStopRecording"
-    />
+    <ChatInput v-model="userInput" :uploaded-files="uploadedFiles" :is-loading="loading" :is-recording="isRecording"
+      :can-submit="canSubmit" :has-files="hasFiles" @submit="handleSubmit" @remove-file="removeFile"
+      @file-upload="handleFileUpload" @start-recording="handleStartRecording" @stop-recording="handleStopRecording" />
   </div>
 </template>
 
 <script setup lang="ts">
 /**
  * Main Chat Page Component
- * 
+ *
  * Orchestrates all chat functionality including:
  * - Message sending and receiving
  * - File upload and processing
  * - Audio recording and transcription
  * - State management through composables
- * 
+ *
  * Composables Used:
  * - useChat: Chat state and Azure OpenAI integration
  * - useFileUpload: File upload management

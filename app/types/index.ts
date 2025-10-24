@@ -9,8 +9,8 @@
  * @interface ChatMessage
  */
 export interface ChatMessage {
-  role: 'system' | 'user' | 'assistant'
-  content: string
+  role: "system" | "user" | "assistant";
+  content: string;
 }
 
 /**
@@ -18,7 +18,7 @@ export interface ChatMessage {
  * @interface ChatCompletionResponse
  */
 export interface ChatCompletionResponse {
-  choices?: ChatCompletionChoice[]
+  choices?: ChatCompletionChoice[];
 }
 
 /**
@@ -26,8 +26,8 @@ export interface ChatCompletionResponse {
  * @interface ChatCompletionChoice
  */
 export interface ChatCompletionChoice {
-  index?: number
-  message?: ChatMessage
+  index?: number;
+  message?: ChatMessage;
 }
 
 /**
@@ -39,10 +39,10 @@ export interface ChatCompletionChoice {
  * @property {string | ArrayBuffer} data - Base64 encoded file content
  */
 export interface UploadedFile {
-  name: string
-  type: string
-  size: number
-  data: string | ArrayBuffer
+  name: string;
+  type: string;
+  size: number;
+  data: string | ArrayBuffer;
 }
 
 /**
@@ -51,7 +51,7 @@ export interface UploadedFile {
  * @property {string} text - Transcribed text
  */
 export interface TranscriptionResponse {
-  text: string
+  text: string;
 }
 
 /**
@@ -64,11 +64,11 @@ export interface TranscriptionResponse {
  * @property {string} errorMessage - Error message if any
  */
 export interface ChatState {
-  userInput: string
-  submittedInput: string
-  answer: string
-  loading: boolean
-  errorMessage: string
+  userInput: string;
+  submittedInput: string;
+  answer: string;
+  loading: boolean;
+  errorMessage: string;
 }
 
 /**
@@ -79,9 +79,9 @@ export interface ChatState {
  * @property {string} processingStatus - Current processing status message
  */
 export interface FileProcessingState {
-  uploadedFiles: UploadedFile[]
-  isProcessingFiles: boolean
-  processingStatus: string
+  uploadedFiles: UploadedFile[];
+  isProcessingFiles: boolean;
+  processingStatus: string;
 }
 
 /**
@@ -92,7 +92,7 @@ export interface FileProcessingState {
  * @property {Blob[]} audioChunks - Array of recorded audio chunks
  */
 export interface AudioRecordingState {
-  isRecording: boolean
-  mediaRecorder: MediaRecorder | null
-  audioChunks: Blob[]
+  isRecording: boolean;
+  mediaRecorder: MediaRecorder | null;
+  audioChunks: Blob[];
 }

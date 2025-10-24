@@ -39,7 +39,7 @@
 /**
  * ChatWelcome Component
  * Displays welcome message and available features when no conversation is active
- * 
+ *
  * @prop {boolean} hasMessage - Whether a message/response exists
  */
 

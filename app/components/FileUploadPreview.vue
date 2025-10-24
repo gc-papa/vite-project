@@ -8,11 +8,8 @@
   <div v-if="files.length > 0" class="mb-4 animate-in fade-in slide-in-from-bottom-2">
     <div class="flex flex-wrap gap-2">
       <transition-group name="list">
-        <div
-          v-for="(file, index) in files"
-          :key="`${file.name}-${index}`"
-          class="group flex items-center space-x-2 bg-gradient-to-r from-gray-700 to-gray-600 rounded-lg px-3 py-2 hover:from-gray-600 hover:to-gray-500 transition-all"
-        >
+        <div v-for="(file, index) in files" :key="`${file.name}-${index}`"
+          class="group flex items-center space-x-2 bg-gradient-to-r from-gray-700 to-gray-600 rounded-lg px-3 py-2 hover:from-gray-600 hover:to-gray-500 transition-all">
           <!-- File Icon -->
           <UIcon :name="getFileIcon(file.type)" class="w-4 h-4 text-blue-400 flex-shrink-0" />
 
@@ -27,14 +24,9 @@
           </span>
 
           <!-- Remove Button -->
-          <UButton
-            @click="$emit('removeFile', index)"
-            icon="i-heroicons-x-mark"
-            size="xs"
-            variant="ghost"
+          <UButton @click="$emit('removeFile', index)" icon="i-heroicons-x-mark" size="xs" variant="ghost"
             class="text-gray-400 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity"
-            title="Remove file"
-          />
+            title="Remove file" />
         </div>
       </transition-group>
     </div>
@@ -45,7 +37,7 @@
 /**
  * FileUploadPreview Component
  * Displays uploaded files with size and removal capability
- * 
+ *
  * Emits:
  * - removeFile: When user removes a file
  */
